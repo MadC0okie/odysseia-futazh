@@ -28,7 +28,9 @@ button{background:transparent;color:#eee;border:1px solid #3c4055;border-radius:
 button.on{background:var(--acc);color:#10111a;border-color:var(--acc)}
 button.y{background:var(--acc);color:#10111a;border:0;font-weight:600}
 .row{display:flex;gap:8px;flex-wrap:wrap}.row button{flex:1}
+.tabs{display:grid;grid-template-columns:repeat(3,1fr)}
 .tabs button{font-size:14px;padding:10px 6px}
+.note{font-size:12px;color:#8f8a80;margin:0}
 .ck{font-size:14px;color:#a9a39a;display:flex;gap:16px;flex-wrap:wrap}
 #st{font-size:13px;color:#a9a39a;line-height:1.6;margin:0}
 .hide{display:none!important}
@@ -44,7 +46,7 @@ button.y{background:var(--acc);color:#10111a;border:0;font-weight:600}
 <div class="cv"><canvas id="c" width="1080" height="1920"></canvas></div>
 <div class="p">
 <p class="ttl">Одіссея · футажі</p>
-<div class="row tabs"><button id="mCd" class="on">Відлік</button><button id="mTx">Текст</button><button id="mEq">Еквалайзер</button><button id="mAl">Альбом</button></div>
+<div class="row tabs"><button id="mCd" class="on">Відлік</button><button id="mTx">Текст</button><button id="mLr">Переклад</button><button id="mEq">Еквалайзер</button><button id="mAl">Альбом</button><button id="mAn">Відповідь</button></div>
 
 <div id="gCd" class="grp tab" data-m="cd">
 <div class="r"><span class="l">Відлік від</span><input type="range" id="n" min="1" max="10" step="1" value="5"><span class="v" id="no">5</span></div>
@@ -60,6 +62,22 @@ button.y{background:var(--acc);color:#10111a;border:0;font-weight:600}
 <div class="r" style="align-items:flex-start"><span class="l" style="padding-top:8px">Основний текст</span><textarea id="main" rows="3">Вгадай пісню з EPIC за одним словом</textarea></div>
 <div class="r"><span class="l">Тривалість</span><input type="range" id="dur" min="3" max="15" step="1" value="10"><span class="v" id="duro">10 с</span></div>
 <div class="ck"><label><input type="checkbox" id="caps" checked> Великі літери</label><label><input type="checkbox" id="tim"> Лінія-таймер</label></div>
+</div>
+
+<div id="gLr" class="grp tab hide" data-m="lr">
+<div class="r"><span class="l">Верхній рядок</span><input type="text" id="lrtop" value="Вгадай пісню за перекладом"></div>
+<div class="r" style="align-items:flex-start"><span class="l" style="padding-top:8px">Текст перекладу</span><textarea id="lrtext" rows="9">Я бачу дім крізь сивий туман,
+та вітер жене мене геть.
+
+Я бога морів прогнівив сам —
+і кожна хвиля мов смерть.</textarea></div>
+<p class="note">Порожній рядок = відступ між куплетами.</p>
+<div class="r"><span class="l">Поява тексту</span><select id="lran"><option value="type">Друкарська машинка</option><option value="lines">Рядок за рядком</option><option value="fade">Усе одразу</option></select></div>
+<div class="r"><span class="l">Швидкість друку</span><input type="range" id="lrsp" min="5" max="80" step="1" value="25"><span class="v" id="lrspo">25</span></div>
+<div class="r"><span class="l">Пауза після тексту</span><input type="range" id="lrpa" min="1" max="20" step="1" value="5"><span class="v" id="lrpao">5 с</span></div>
+<div class="r"><span class="l">Вирівнювання</span><select id="lral"><option value="center">По центру</option><option value="left">По лівому краю</option></select></div>
+<div class="ck"><label><input type="checkbox" id="lrcaps"> Великі літери</label><label><input type="checkbox" id="lrtim" checked> Лінія-таймер</label></div>
+<p class="note" id="lrInfo"></p>
 </div>
 
 <div id="gEq" class="grp tab hide" data-m="eq">
@@ -92,6 +110,23 @@ button.y{background:var(--acc);color:#10111a;border:0;font-weight:600}
 <div class="r"><span class="l">Поява фото</span><select id="alrv"><option value="dev">Проявлення</option><option value="wipe">Шторка</option><option value="zoom">Наближення</option></select></div>
 <div class="r"><span class="l">Тривалість</span><input type="range" id="ald" min="3" max="15" step="1" value="6"><span class="v" id="aldo">6 с</span></div>
 <div class="ck"><label><input type="checkbox" id="alkb" checked> Плавне наближення фото</label><label><input type="checkbox" id="alcaps" checked> Великі літери</label><label><input type="checkbox" id="altim"> Лінія-таймер</label></div>
+</div>
+
+<div id="gAn" class="grp tab hide" data-m="an">
+<div class="box grp">
+<div class="r"><span class="l">Фото або відео</span><input type="file" id="anmedia" accept="image/*,video/*"></div>
+<p class="note" id="anName">Нічого не додано</p>
+<div class="r"><span class="l">Тонування</span><select id="antint"><option value="orig">Без тонування</option><option value="theme">У кольорах теми</option><option value="vint">Теплий вінтаж</option><option value="sepia">Сепія</option><option value="bw">Чорно-біле</option></select></div>
+</div>
+<div class="r"><span class="l">Верхній рядок</span><input type="text" id="antop" value="Правильна відповідь"></div>
+<div class="r"><span class="l">Назва</span><input type="text" id="antitle" value="Назва пісні"></div>
+<div class="r"><span class="l">Дрібний підпис</span><input type="text" id="ansub" value="Назва саги"></div>
+<div class="r"><span class="l">Рамка</span><select id="anfr"><option value="meander">Меандр</option><option value="line">Проста лінія</option><option value="none">Без рамки</option></select></div>
+<div class="r"><span class="l">Поява</span><select id="anrv"><option value="dev">Проявлення</option><option value="wipe">Шторка</option><option value="zoom">Наближення</option></select></div>
+<div class="r"><span class="l">Тривалість для фото</span><input type="range" id="andur" min="3" max="30" step="1" value="8"><span class="v" id="anduro">8 с</span></div>
+<div class="r"><span class="l">Відео з (хв:сек)</span><input type="text" id="anst" value="0:00"></div>
+<div class="ck"><label><input type="checkbox" id="anvl" checked> Тривалість як у відео (до 60 с)</label><label><input type="checkbox" id="ansnd" checked> Звук із відео в ролику</label><label><input type="checkbox" id="anglow" checked> Сяйво за рамкою</label><label><input type="checkbox" id="ankb"> Плавне наближення</label><label><input type="checkbox" id="ancaps" checked> Великі літери</label><label><input type="checkbox" id="antim"> Лінія-таймер</label></div>
+<p class="note" id="anInfo"></p>
 </div>
 
 <div class="box sty grp">
@@ -135,12 +170,16 @@ const THEMES={
  ithaca:{n:'Ітака — світанок дому',top:'#3d1c0c',bot:'#0a0503',glow:'#c4621c',a:'#ffb455',b:'#fff2da',p:'dust',up:1}
 };
 const FONTS={'Cormorant SC':'700','Forum':'400','Prata':'400','Alegreya SC':'700','Noto Serif Display':'600','Philosopher':'700','Yeseva One':'400'};
-const NAMES={cd:'Відлік',tx:'Текст',eq:'Еквалайзер',al:'Альбом'};
+const NAMES={cd:'Відлік',tx:'Текст',lr:'Переклад',eq:'Еквалайзер',al:'Альбом',an:'Відповідь'};
+const MODES=[['cd','mCd','gCd'],['tx','mTx','gTx'],['lr','mLr','gLr'],['eq','mEq','gEq'],['al','mAl','gAl'],['an','mAn','gAn']];
 const DEF_ST={
  cd:{th:'troy',ff:'Cormorant SC',atm:70,orn:'meander',gk:false},
  tx:{th:'olymp',ff:'Cormorant SC',atm:70,orn:'meander',gk:false},
+ lr:{th:'circe',ff:'Cormorant SC',atm:55,orn:'none',gk:false},
  eq:{th:'sea',ff:'Cormorant SC',atm:60,orn:'none',gk:false},
- al:{th:'ithaca',ff:'Cormorant SC',atm:60,orn:'columns',gk:false}};
+ al:{th:'ithaca',ff:'Cormorant SC',atm:60,orn:'columns',gk:false},
+ an:{th:'wisdom',ff:'Cormorant SC',atm:60,orn:'none',gk:false}};
+const parseTime=s=>{const p=String(s).trim().split(':').map(Number);if(p.some(isNaN))return 0;return p.reduce((a,b)=>a*60+b,0)};
 let ST=JSON.parse(JSON.stringify(DEF_ST)),mode='cd',TT=0;
 const S=()=>ST[mode],TH=()=>THEMES[S().th]||THEMES.troy;
 const F=sz=>{const f=S().ff;return`${FONTS[f]||'400'} ${sz}px "${f}", Georgia, serif`};
@@ -212,10 +251,13 @@ function divider(cx,y,w,p,t){if(p<=0)return;x.save();glow(t.a,18);x.strokeStyle=
 const nEl=$('n'),z0=$('z0'),lwEl=$('lw'),cdn=$('cdn'),cdc=$('cdc'),cdcaps=$('cdcaps'),topEl=$('top'),mainEl=$('main'),durEl=$('dur'),capsEl=$('caps'),timEl=$('tim');
 const eqs=$('eqs'),eqc=$('eqc'),eqd=$('eqd'),eqb=$('eqb'),eqa=$('eqa'),eqn=$('eqn'),eqcaps=$('eqcaps'),eqo=$('eqo'),eqau=$('eqau'),st=$('st');
 const alfx=$('alfx'),altop=$('altop'),altitle=$('altitle'),alsub=$('alsub'),alfr=$('alfr'),alrv=$('alrv'),ald=$('ald'),alkb=$('alkb'),alcaps=$('alcaps'),altim=$('altim');
+const lrtop=$('lrtop'),lrtext=$('lrtext'),lran=$('lran'),lrsp=$('lrsp'),lrpa=$('lrpa'),lral=$('lral'),lrcaps=$('lrcaps'),lrtim=$('lrtim');
+const antint=$('antint'),antop=$('antop'),antitle=$('antitle'),ansub=$('ansub'),anfr=$('anfr'),anrv=$('anrv'),andur=$('andur'),anst=$('anst'),anvl=$('anvl'),ansnd=$('ansnd'),anglow=$('anglow'),ankb=$('ankb'),ancaps=$('ancaps'),antim=$('antim');
 const thEl=$('th'),ffEl=$('ff'),atmEl=$('atm'),ornEl=$('orn'),gkEl=$('gk');
 thEl.innerHTML=Object.entries(THEMES).map(([k,v])=>`<option value="${k}">${v.n}</option>`).join('');
 ffEl.innerHTML=Object.keys(FONTS).map(f=>`<option value="${f}">${f}</option>`).join('');
-const FIELD_IDS=['n','z0','lw','cdn','cdc','cdcaps','top','main','dur','caps','tim','eqs','eqc','eqd','eqb','eqa','eqn','eqcaps','eqau','alfx','altop','altitle','alsub','alfr','alrv','ald','alkb','alcaps','altim'];
+const FIELD_IDS=['n','z0','lw','cdn','cdc','cdcaps','top','main','dur','caps','tim','eqs','eqc','eqd','eqb','eqa','eqn','eqcaps','eqau','alfx','altop','altitle','alsub','alfr','alrv','ald','alkb','alcaps','altim',
+ 'lrtop','lrtext','lran','lrsp','lrpa','lral','lrcaps','lrtim','antint','antop','antitle','ansub','anfr','anrv','andur','anst','anvl','ansnd','anglow','ankb','ancaps','antim'];
 const DEF_F={};FIELD_IDS.forEach(id=>{const e=$(id);DEF_F[id]=e.type==='checkbox'?e.checked:e.value});
 const KEY='odysseia_gen_v1';
 function saveSettings(){try{const f={};FIELD_IDS.forEach(id=>{const e=$(id);f[id]=e.type==='checkbox'?e.checked:e.value});localStorage.setItem(KEY,JSON.stringify({mode,f,st:ST}))}catch(e){}}
@@ -225,29 +267,30 @@ function loadSettings(){try{const o=JSON.parse(localStorage.getItem(KEY)||'null'
  if(o.mode&&DEF_ST[o.mode])mode=o.mode}}catch(e){}
  for(const m in ST){if(!FONTS[ST[m].ff])ST[m].ff=DEF_ST[m].ff;if(!THEMES[ST[m].th])ST[m].th=DEF_ST[m].th}}
 const fmt=s=>{s=+s;return Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0')+(s%1?'.5':'')};
-function dur(){return mode==='cd'?(+nEl.value+(z0.checked?1:0)):mode==='tx'?+durEl.value:mode==='eq'?+eqd.value:+ald.value}
+function dur(){return mode==='cd'?(+nEl.value+(z0.checked?1:0)):mode==='tx'?+durEl.value:mode==='lr'?LR_T0+lrShow()+(+lrpa.value):mode==='eq'?+eqd.value:mode==='an'?anDur():+ald.value}
 function upd(){$('no').textContent=nEl.value;$('lwo').textContent=lwEl.value;$('duro').textContent=durEl.value+' с';$('atmo').textContent=atmEl.value+'%';
- $('eqdo').textContent=eqd.value+' с';$('eqbo').textContent=eqb.value;$('eqao').textContent=eqa.value+'%';$('eqno').textContent=eqn.value;$('eqoo').textContent=fmt(eqo.value);$('aldo').textContent=ald.value+' с'}
+ $('eqdo').textContent=eqd.value+' с';$('eqbo').textContent=eqb.value;$('eqao').textContent=eqa.value+'%';$('eqno').textContent=eqn.value;$('eqoo').textContent=fmt(eqo.value);$('aldo').textContent=ald.value+' с';
+ $('lrspo').textContent=lrsp.value;$('lrpao').textContent=lrpa.value+' с';$('anduro').textContent=andur.value+' с'}
 function paintUI(){document.documentElement.style.setProperty('--acc',TH().a)}
 function applyStyle(){const s=S();thEl.value=s.th;ffEl.value=s.ff;atmEl.value=s.atm;ornEl.value=s.orn;gkEl.checked=s.gk;$('stLbl').textContent='Оформлення лише для вкладки «'+NAMES[mode]+'»';paintUI();upd()}
 
-FIELD_IDS.forEach(id=>$(id).addEventListener('input',()=>{upd();saveSettings();if(id==='alfx')procPhoto();if(!['lw','eqa','eqn','eqau','alfx'].includes(id))restart()}));
+FIELD_IDS.forEach(id=>$(id).addEventListener('input',()=>{upd();saveSettings();if(id==='alfx')procPhoto();if(!['lw','eqa','eqn','eqau','alfx','antint','anglow','ansnd','ankb','anfr','lrtim','antim'].includes(id))restart()}));
 eqo.addEventListener('input',()=>{upd();stopAudio()});
 [thEl,atmEl,ornEl,gkEl].forEach(e=>e.addEventListener('input',()=>{const s=S();s.th=thEl.value;s.atm=+atmEl.value;s.orn=ornEl.value;s.gk=gkEl.checked;
  paintUI();upd();saveSettings();if(e===thEl&&mode==='al')procPhoto();if(e===gkEl)restart()}));
-ffEl.onchange=()=>{const f=ffEl.value,m=mode;ST[m].ff=f;saveSettings();restart();document.fonts.load(`${FONTS[f]||'400'} 100px "${f}"`).catch(()=>{}).finally(()=>{L=null;LA=null})};
+ffEl.onchange=()=>{const f=ffEl.value,m=mode;ST[m].ff=f;saveSettings();restart();document.fonts.load(`${FONTS[f]||'400'} 100px "${f}"`).catch(()=>{}).finally(()=>{L=null;LA=null;LL=null})};
 let ufN=0;
 $('up').onchange=e=>{const fl=e.target.files[0];if(!fl)return;const m=mode;
  fl.arrayBuffer().then(b=>{const fam='UserFont'+(++ufN);return new FontFace(fam,b).load().then(fc=>{document.fonts.add(fc);FONTS[fam]='400';const o=document.createElement('option');o.value=fam;o.textContent=fl.name;ffEl.appendChild(o);
  ST[m].ff=fam;if(mode===m)ffEl.value=fam;saveSettings();restart();st.textContent='Шрифт «'+fl.name+'» застосовано лише до вкладки «'+NAMES[m]+'».';e.target.value=''})})
  .catch(()=>{st.textContent='Не вдалося відкрити цей файл шрифту. Спробуй .ttf або .otf.'})};
-function setMode(m){mode=m;stopAudio();[['cd','mCd','gCd'],['tx','mTx','gTx'],['eq','mEq','gEq'],['al','mAl','gAl']].forEach(([k,b,g])=>{$(b).classList.toggle('on',m===k);$(g).classList.toggle('hide',m!==k)});applyStyle();if(m==='al')procPhoto();saveSettings();restart()}
-$('mCd').onclick=()=>setMode('cd');$('mTx').onclick=()=>setMode('tx');$('mEq').onclick=()=>setMode('eq');$('mAl').onclick=()=>setMode('al');
+function setMode(m){mode=m;stopAudio();if(anVid&&m!=='an')anVid.pause();MODES.forEach(([k,b,g])=>{$(b).classList.toggle('on',m===k);$(g).classList.toggle('hide',m!==k)});applyStyle();if(m==='al')procPhoto();saveSettings();restart()}
+MODES.forEach(([k,b])=>$(b).onclick=()=>setMode(k));
 $('p1').onclick=()=>{topEl.value='';mainEl.value='Вгадай пісню з EPIC за одним словом';durEl.value=10;timEl.checked=false;upd();saveSettings();restart()};
 $('p2').onclick=()=>{topEl.value='Слово:';mainEl.value='Шторм';durEl.value=5;timEl.checked=true;upd();saveSettings();restart()};
 $('reset').onclick=()=>{try{localStorage.removeItem(KEY)}catch(e){}location.reload()};
 $('resetTab').onclick=()=>{FIELD_IDS.forEach(id=>{const e=$(id);if(e.closest('.tab').dataset.m!==mode)return;if(e.type==='checkbox')e.checked=DEF_F[id];else e.value=DEF_F[id]});
- ST[mode]=Object.assign({},DEF_ST[mode]);if(mode==='al'){img=null;proc=null;$('alimg').value=''}if(mode==='eq')removeAudio();
+ ST[mode]=Object.assign({},DEF_ST[mode]);if(mode==='al'){img=null;proc=null;$('alimg').value=''}if(mode==='eq')removeAudio();if(mode==='an')clearAnMedia();
  applyStyle();saveSettings();restart();st.textContent='Вкладку «'+NAMES[mode]+'» скинуто. Інші вкладки не змінились.'};
 
 /* ---------- Фото альбому ---------- */
@@ -371,9 +414,11 @@ function drawEq(t,th){if(useA()){analyser.getByteFrequencyData(freqD);analyser.g
 
 /* ---------- Альбом ---------- */
 const PS=760,PX=W/2-PS/2,PY=420,PB=PY+PS,MO=78;
-const mfC={};function meanderFrame(col){if(mfC[col])return mfC[col];const S2=PS+MO*2,k=mk(S2,S2),g=k.getContext('2d');
- for(let i=0;i<4;i++){g.save();g.translate(S2/2,S2/2);g.rotate(i*Math.PI/2);g.translate(-S2/2,-S2/2);meanderBand(g,48,S2-48,4,40,col,3);g.strokeStyle=col;g.lineWidth=3;g.strokeRect(4,4,40,40);g.strokeRect(14,14,20,20);g.restore()}
- return mfC[col]=k}
+const mfC={};function meanderRect(col,w,h){w=Math.round(w);h=Math.round(h);const key=col+w+'x'+h;if(mfC[key])return mfC[key];
+ const Wd=w+MO*2,Hd=h+MO*2,k=mk(Wd,Hd),g=k.getContext('2d');
+ [[0,0,0,Wd],[Wd,Hd,Math.PI,Wd],[0,Hd,-Math.PI/2,Hd],[Wd,0,Math.PI/2,Hd]].forEach(([tx,ty,r,len])=>{g.save();g.translate(tx,ty);g.rotate(r);meanderBand(g,48,len-48,4,40,col,3);g.restore()});
+ g.strokeStyle=col;g.lineWidth=3;[[4,4],[Wd-44,4],[4,Hd-44],[Wd-44,Hd-44]].forEach(([a,b])=>{g.strokeRect(a,b,40,40);g.strokeRect(a+10,b+10,20,20)});
+ return mfC[key]=k}
 let LA=null;
 function layoutAl(){const caps=alcaps.checked;let tt=altitle.value.trim();if(caps)tt=tt.toUpperCase();tt=gk(tt);const words=tt.split(/\s+/).filter(Boolean),maxW=W*0.86;let fs=150,lines=[];
  for(;fs>=50;fs-=4){x.font=F(fs);lines=[];let cur='',ok=true;for(const w of words){const tr=cur?cur+' '+w:w;if(x.measureText(tr).width<=maxW)cur=tr;else{if(cur)lines.push(cur);cur=w;if(x.measureText(w).width>maxW)ok=false}}if(cur)lines.push(cur);if(ok&&lines.length<=2)break}
@@ -406,7 +451,7 @@ function drawAl(t,D,th,rnd){
   const[hx,hy]=framePath(fp,24);
   if(fp<1){x.fillStyle=th.b;x.beginPath();x.arc(hx,hy,9,0,TP);x.fill();noGlow()}
   else{noGlow();const q=cl((t-0.95)/0.6);
-   if(fr==='meander'){x.globalAlpha=0.85*eo(q);x.drawImage(meanderFrame(th.a),PX-MO,PY-MO);x.globalAlpha=1}
+   if(fr==='meander'){x.globalAlpha=0.85*eo(q);x.drawImage(meanderRect(th.a,PS,PS),PX-MO,PY-MO);x.globalAlpha=1}
    else if(q<1){x.strokeStyle=rgba(th.a,0.5*(1-q));x.lineWidth=3;const o=24+50*eo(q);x.strokeRect(PX-o,PY-o,PS+o*2,PS+o*2)}}}
  x.font=F(fs);x.textAlign='left';x.textBaseline='middle';x.fillStyle=th.b;const ts=1.15;
  units.forEach((u,i)=>{const p=cl((t-ts-i*stg)/0.45);if(p<=0)return;const e=eo(p);x.save();x.globalAlpha=p;const w=x.measureText(u.s).width;
@@ -416,42 +461,132 @@ function drawAl(t,D,th,rnd){
  if(sb){const p=eo(cl((t-gs-0.3)/0.6));x.globalAlpha=p;x.textAlign='center';x.textBaseline='middle';fitText(sb,64,W*0.8);glow(th.a,16);x.fillStyle=rgba(th.b,0.9);x.fillText(sb,W/2,gy+80+14*(1-p));noGlow();x.globalAlpha=1}
  if(altim.checked)timer(t,D,H-200,th)}
 
+/* ---------- Переклад ---------- */
+const LR_T0=0.6;let LL=null;
+function lrLayout(){let txt=lrtext.value;if(lrcaps.checked)txt=txt.toUpperCase();txt=gk(txt);
+ const paras=txt.split('\n'),maxW=W*0.82,maxH=1080;let fs=78,lines=[];
+ for(;;){x.font=F(fs);lines=[];for(const p of paras){const ws=p.split(/\s+/).filter(Boolean);if(!ws.length){lines.push('');continue}let cur='';
+  for(const w of ws){const tr=cur?cur+' '+w:w;if(x.measureText(tr).width>maxW&&cur){lines.push(cur);cur=w}else cur=tr}lines.push(cur)}
+  while(lines.length&&!lines[0])lines.shift();while(lines.length&&!lines[lines.length-1])lines.pop();
+  if((lines.length*fs*1.3<=maxH&&lines.every(l=>x.measureText(l).width<=maxW))||fs<=28)break;fs-=2}
+ LL={fs,lines,chars:lines.reduce((a,l)=>a+l.length+1,0),tp:gk(lrtop.value.trim().toUpperCase())}}
+function lrShow(){if(!LL)lrLayout();const a=lran.value;return a==='type'?LL.chars/(+lrsp.value):a==='lines'?LL.lines.length*0.7+0.5:0.8}
+function drawLr(t,D,th){
+ if(!LL)lrLayout();const{fs,lines,tp}=LL,lh=fs*1.3,top=1060-(lines.length-1)*lh/2,show=lrShow(),tt=t-LR_T0,an=lran.value;
+ const ha=eo(cl(t/0.6));
+ if(tp){x.globalAlpha=ha;x.textAlign='center';x.textBaseline='middle';fitText(tp,60,W*0.8);glow(th.a,18);x.fillStyle=rgba(th.b,0.9);x.fillText(tp,W/2,300+16*(1-ha));noGlow();x.globalAlpha=1}
+ divider(W/2,390,140,ha,th);
+ x.font=F(fs);x.textBaseline='middle';x.textAlign='left';x.fillStyle=th.b;
+ const xOf=l=>lral.value==='left'?100:W/2-x.measureText(l).width/2;
+ let budget=Math.floor(Math.max(0,tt)*(+lrsp.value)),cur=null;
+ glow(th.a,26);
+ lines.forEach((l,i)=>{const y=top+i*lh,X=xOf(l);let txt=l,a=1,dy=0;
+  if(an==='type'){if(budget<=0)txt='';else if(budget<=l.length){txt=l.slice(0,budget);cur={x:X+x.measureText(txt).width,y}}budget-=l.length+1}
+  else if(an==='lines'){const p=cl((tt-i*0.7)/0.5);a=p;dy=24*(1-eo(p))}else a=eo(cl(tt/0.8));
+  if(txt&&a>0){x.globalAlpha=a;x.fillText(txt,X,y+dy)}});
+ noGlow();x.globalAlpha=1;
+ if(an==='type'&&lines.length){let p=cur;
+  if(!p&&tt<=0)p={x:xOf(lines[0])-10,y:top};
+  if(!p&&tt>=show){const l=lines[lines.length-1];p={x:xOf(l)+x.measureText(l).width,y:top+(lines.length-1)*lh}}
+  if(p&&((tt>0&&tt<show)||Math.floor(t*2)%2===0)){glow(th.a,20);x.fillStyle=th.a;x.fillRect(p.x+6,p.y-fs*0.45,Math.max(3,fs*0.07),fs*0.9);noGlow()}}
+ divider(W/2,Math.min(H-280,top+(lines.length-1)*lh+lh*0.5+70),W*0.22,eo(cl((tt-show)/0.6)),th);
+ if(lrtim.checked)timer(t,D,H-200,th)}
+
+/* ---------- Відповідь ---------- */
+let anImg=null,anVid=null,anW=0,anH=0,anLastT=Infinity;
+const anStart=()=>parseTime(anst.value);
+function anDur(){if(anVid&&anvl.checked&&isFinite(anVid.duration)&&anVid.duration>0)return Math.max(1,Math.min(60,anVid.duration-anStart()));return +andur.value}
+function anLayout(){const r=anW&&anH?anW/anH:4/5;let bw=820,bh=bw/r;if(bh>860){bh=860;bw=bh*r}const top=440+(1280-(bh+330))/2;return{bx:(W-bw)/2,by:top,bw,bh}}
+function clearAnMedia(){if(anVid){anVid.pause();anVid.remove();anVid=null}anImg=null;anW=anH=0;$('anmedia').value='';$('anName').textContent='Нічого не додано'}
+$('anmedia').onchange=e=>{const f=e.target.files[0];if(!f)return;const nm=f.name;clearAnMedia();$('anName').textContent=nm;const url=URL.createObjectURL(f);
+ if(f.type.startsWith('video')){const v=document.createElement('video');v.muted=true;v.playsInline=true;v.setAttribute('playsinline','');v.preload='auto';
+  v.style.cssText='position:fixed;left:0;top:0;width:2px;height:2px;opacity:0;pointer-events:none';document.body.appendChild(v);
+  v.addEventListener('loadedmetadata',()=>{anVid=v;anW=v.videoWidth;anH=v.videoHeight;restart();st.textContent='Відео додано.'});
+  v.addEventListener('error',()=>{st.textContent='Не вдалося відкрити це відео. Спробуй MP4 або MOV.'});
+  v.src=url;v.load()}
+ else{const im=new Image();im.onload=()=>{const sc=Math.min(1,1600/Math.max(im.width,im.height)),o=mk(Math.round(im.width*sc),Math.round(im.height*sc));
+  o.getContext('2d').drawImage(im,0,0,o.width,o.height);anImg=o;anW=o.width;anH=o.height;restart();st.textContent='Фото додано.'};
+  im.onerror=()=>{st.textContent='Не вдалося відкрити це фото. Спробуй JPG або PNG.'};im.src=url}};
+function tint(bx,by,bw,bh,th){const m=antint.value;if(m==='orig')return;x.save();x.beginPath();x.rect(bx,by,bw,bh);x.clip();
+ if(m==='bw'||m==='sepia'){x.globalCompositeOperation='saturation';x.fillStyle='#808080';x.fillRect(bx,by,bw,bh)}
+ if(m==='sepia'){x.globalCompositeOperation='color';x.globalAlpha=0.8;x.fillStyle='#a3784a';x.fillRect(bx,by,bw,bh)}
+ if(m==='theme'){x.globalCompositeOperation='color';x.globalAlpha=0.65;x.fillStyle=th.a;x.fillRect(bx,by,bw,bh)}
+ if(m==='vint'){x.globalCompositeOperation='soft-light';x.fillStyle='rgba(255,180,110,0.5)';x.fillRect(bx,by,bw,bh);x.globalCompositeOperation='screen';x.fillStyle='rgba(50,35,25,0.35)';x.fillRect(bx,by,bw,bh)}
+ x.restore()}
+function drawAn(t,D,th){
+ const{bx,by,bw,bh}=anLayout(),e=eo(cl((t-0.3)/1.2)),src=anVid||anImg,caps=ancaps.checked,cy=by+bh/2;
+ const fix=s=>{s=s.trim();if(caps)s=s.toUpperCase();return gk(s)},tp=fix(antop.value),ttl=fix(antitle.value),sb=fix(ansub.value);
+ if(tp){const p=eo(cl(t/0.6));x.globalAlpha=p;x.textAlign='center';x.textBaseline='middle';fitText(tp,68,W*0.8);glow(th.a,18);x.fillStyle=rgba(th.b,0.9);x.fillText(tp,W/2,Math.min(300,by-130)+16*(1-p));noGlow();x.globalAlpha=1}
+ if(anglow.checked){const p=eo(cl((t-0.2)/1));if(p>0){const s=Math.max(bw,bh)*1.7;x.save();x.globalCompositeOperation='lighter';x.globalAlpha=0.5*p*(0.85+0.15*Math.sin(t*2));
+  x.drawImage(sprite(th.a),W/2-s/2,cy-s/2,s,s);x.translate(W/2,cy);x.rotate(t*0.15);
+  for(let i=0;i<12;i++){x.rotate(TP/12);const gr=x.createLinearGradient(0,0,0,-s*0.75);gr.addColorStop(0,rgba(th.a,0.35));gr.addColorStop(1,rgba(th.a,0));x.fillStyle=gr;x.beginPath();x.moveTo(0,0);x.lineTo(-45,-s*0.75);x.lineTo(45,-s*0.75);x.closePath();x.fill()}
+  x.restore()}}
+ x.save();x.globalAlpha=eo(cl(t/0.8));x.shadowColor='rgba(0,0,0,0.6)';x.shadowBlur=60;x.fillStyle='#000';x.fillRect(bx,by,bw,bh);x.restore();
+ x.save();x.beginPath();x.rect(bx,by,bw,bh);x.clip();
+ if(src){let alpha=1,sc=ankb.checked?1+0.06*cl(t/D):1,clipW=bw;const rv=anrv.value;
+  if(rv==='dev')alpha=e;else if(rv==='wipe')clipW=bw*e;else{alpha=e;sc*=1+0.25*(1-e)}
+  x.save();x.beginPath();x.rect(bx,by,clipW,bh);x.clip();x.globalAlpha=alpha;const w=bw*sc,h=bh*sc;try{x.drawImage(src,bx+(bw-w)/2,by+(bh-h)/2,w,h)}catch(err){}x.restore();
+  tint(bx,by,bw,bh,th);
+  if(rv==='dev'&&e<1){x.fillStyle=rgba(th.b,(1-e)*0.6);x.fillRect(bx,by,bw,bh)}
+  if(t>1.4&&t<2.8){const p=(t-1.4)/1.4,gx=bx-400+p*(bw+800),g=x.createLinearGradient(gx-220,by,gx+220,by+440);
+   g.addColorStop(0,rgba(th.b,0));g.addColorStop(0.5,rgba(th.b,0.3));g.addColorStop(1,rgba(th.b,0));x.globalCompositeOperation='screen';x.fillStyle=g;x.fillRect(bx,by,bw,bh);x.globalCompositeOperation='source-over'}}
+ else{x.fillStyle='rgba(255,255,255,0.05)';x.fillRect(bx,by,bw,bh);x.fillStyle=rgba(th.b,0.45);x.textAlign='center';x.textBaseline='middle';x.font='48px -apple-system, system-ui, sans-serif';x.fillText('ДОДАЙ ФОТО АБО ВІДЕО',W/2,cy)}
+ x.restore();
+ if(anfr.value!=='none'){const fa=eo(cl(t/0.8)),mea=anfr.value==='meander';x.save();x.globalAlpha=fa;glow(th.a,22);x.strokeStyle=mea?th.a:th.b;x.lineWidth=mea?6:5;x.strokeRect(bx-24,by-24,bw+48,bh+48);noGlow();
+  if(mea){x.globalAlpha=0.85*eo(cl((t-0.5)/0.7));x.drawImage(meanderRect(th.a,bw,bh),bx-MO,by-MO)}
+  else{x.lineWidth=2;x.strokeStyle=rgba(th.b,0.6);x.strokeRect(bx-40,by-40,bw+80,bh+80);x.fillStyle=th.b;[[bx-40,by-40],[bx+bw+40,by-40],[bx-40,by+bh+40],[bx+bw+40,by+bh+40]].forEach(([a,b])=>{x.beginPath();x.moveTo(a,b-12);x.lineTo(a+12,b);x.lineTo(a,b+12);x.lineTo(a-12,b);x.closePath();x.fill()})}
+  x.restore()}
+ const ty=by+bh+(anfr.value==='meander'?150:120),ta=eo(cl((t-0.9)/0.8));
+ if(ttl){x.save();x.globalAlpha=ta;x.textAlign='center';x.textBaseline='middle';fitText(ttl,104,W*0.88);glow(th.a,30);x.fillStyle=th.b;x.fillText(ttl,W/2,ty+30*(1-ta));x.restore();noGlow()}
+ if(sb){x.save();x.globalAlpha=ta;divider(W/2,ty+90,100,ta,th);x.textAlign='center';x.textBaseline='middle';fitText(sb,56,W*0.84);glow(th.a,14);x.fillStyle=rgba(th.b,0.85);x.fillText(sb,W/2,ty+160+20*(1-ta));x.restore();noGlow()}
+ if(antim.checked)timer(t,D,H-160,th)}
+
 /* ---------- Кадр ---------- */
 function draw(t,now,D){const s=S(),th=TH(),k=s.atm/100;TT=now/1000;
  x.globalCompositeOperation='source-over';x.globalAlpha=1;noGlow();x.drawImage(getTex(s.th,s.orn),0,0);
  atmos(TT,th,k);x.globalCompositeOperation='source-over';x.globalAlpha=1;noGlow();
- if(mode==='cd')drawCd(t,th);else if(mode==='tx')drawTx(t,D,th);else if(mode==='eq')drawEq(t,th);else drawAl(t,D,th,R(Math.floor(now/41.67))());
+ if(mode==='cd')drawCd(t,th);else if(mode==='tx')drawTx(t,D,th);else if(mode==='lr')drawLr(t,D,th);else if(mode==='eq')drawEq(t,th);else if(mode==='an')drawAn(t,D,th);else drawAl(t,D,th,R(Math.floor(now/41.67))());
  noGlow();x.globalAlpha=1}
 
 let start=performance.now(),recording=false,lastUrl=null,lastBlob=null,lastName='';
-function restart(){L=null;LA=null;if(!recording)start=performance.now()}
-function frame(now){const D=dur(),el=(now-start)/1000,t=recording?Math.min(el,D-0.001):el%D;draw(t,now,D);requestAnimationFrame(frame)}
+function restart(){L=null;LA=null;LL=null;anLastT=Infinity;if(!recording)start=performance.now()}
+function setNote(id,s){const e=$(id);if(e.textContent!==s)e.textContent=s}
+function frame(now){const D=dur(),el=(now-start)/1000,t=recording?Math.min(el,D-0.001):el%D;
+ if(mode==='an'&&anVid&&!recording){if(t<anLastT||anVid.paused||anVid.ended){try{anVid.currentTime=Math.max(0.01,anStart())}catch(e){}anVid.play().catch(()=>{})}anLastT=t}
+ draw(t,now,D);
+ if(mode==='lr')setNote('lrInfo','Загальна тривалість ролика: '+D.toFixed(1)+' с');
+ if(mode==='an')setNote('anInfo',(anVid?'Відео '+anW+'×'+anH+'. ':anImg?'Фото '+anW+'×'+anH+'. ':'')+'Тривалість ролика: '+D.toFixed(1)+' с');
+ requestAnimationFrame(frame)}
 $('rs').onclick=()=>{restart();if(mode==='eq'&&abuf)playFragment(dur())};
 const v=$('v'),dlb=$('dlb'),shb=$('shb');
 dlb.onclick=()=>{if(!lastUrl)return;const a=document.createElement('a');a.href=lastUrl;a.download=lastName;document.body.appendChild(a);a.click();setTimeout(()=>a.remove(),1000)};
 shb.onclick=async()=>{if(!lastBlob)return;const file=new File([lastBlob],lastName,{type:lastBlob.type});try{await navigator.share({files:[file]})}catch(e){if(e.name!=='AbortError'){st.textContent='Меню «Поділитися» не відкрилось. Спробуй «Завантажити файл».'}}};
 $('rec').onclick=()=>{if(recording)return;
  if(!window.MediaRecorder||!c.captureStream){st.textContent='Цей браузер не вміє записувати відео. Онови iOS або спробуй Chrome.';return}
- const D=dur(),withA=mode==='eq'&&!!abuf,addSound=withA&&eqau.checked;
- if(withA)ensureCtx();
+ const D=dur(),withA=mode==='eq'&&!!abuf,withV=mode==='an'&&!!anVid,addSound=(withA&&eqau.checked)||(withV&&ansnd.checked);
+ if(withA||withV)ensureCtx();
+ if(withV){if(!anVid._node){anVid._node=actx.createMediaElementSource(anVid);anVid._g=actx.createGain();anVid._node.connect(anVid._g);anVid._g.connect(actx.destination);anVid._g.connect(dest)}
+  anVid._g.gain.value=ansnd.checked?1:0;anVid.pause();anVid.muted=false;try{anVid.currentTime=Math.max(0.01,anStart())}catch(e){}}
  const vStream=c.captureStream(30);let stream=vStream;
  if(addSound)stream=new MediaStream([...vStream.getVideoTracks(),...dest.stream.getAudioTracks()]);
  const types=addSound?['video/mp4;codecs=avc1.42E01E,mp4a.40.2','video/mp4','video/webm;codecs=vp9,opus','video/webm']:['video/mp4;codecs=avc1.42E01E','video/mp4','video/webm;codecs=vp9','video/webm'];
  const mime=types.find(m=>MediaRecorder.isTypeSupported(m))||'',ext=mime.includes('mp4')||!mime?'mp4':'webm';let rec;
  try{rec=new MediaRecorder(stream,mime?{mimeType:mime,videoBitsPerSecond:10000000}:{})}catch(e){st.textContent='Не вдалося почати запис.';return}
  const ch=[];rec.ondataavailable=e=>{if(e.data&&e.data.size)ch.push(e.data)};
- rec.onstop=()=>{recording=false;stopAudio();start=performance.now();if(lastUrl)URL.revokeObjectURL(lastUrl);
+ rec.onstop=()=>{recording=false;stopAudio();if(anVid){anVid.muted=true;anLastT=Infinity}start=performance.now();if(lastUrl)URL.revokeObjectURL(lastUrl);
   lastBlob=new Blob(ch,{type:mime||'video/mp4'});lastUrl=URL.createObjectURL(lastBlob);
   const slugOf=s=>(s.trim().split(/\s+/).slice(0,3).join('_')||'tekst').replace(/[^\p{L}\p{N}_]/gu,'');
   if(mode==='cd')lastName='odysseia_vidlik_'+nEl.value+'-'+(z0.checked?0:1)+'_9x16.'+ext;
   else if(mode==='tx')lastName='odysseia_'+slugOf(mainEl.value)+'_'+D+'s_9x16.'+ext;
+  else if(mode==='lr')lastName='odysseia_pereklad_'+Math.round(D)+'s_9x16.'+ext;
+  else if(mode==='an')lastName='odysseia_vidpovid_'+slugOf(antitle.value)+'_'+Math.round(D)+'s_9x16.'+ext;
   else if(mode==='eq')lastName='odysseia_ekvalaizer_'+eqs.value+(addSound?'_zvuk':'')+'_'+D+'s_9x16.'+ext;
   else lastName='odysseia_albom_'+slugOf(altitle.value)+'_'+D+'s_9x16.'+ext;
   v.src=lastUrl;v.classList.remove('hide');dlb.classList.remove('hide');
   const f=new File([lastBlob],lastName,{type:lastBlob.type});if(navigator.canShare&&navigator.canShare({files:[f]}))shb.classList.remove('hide');
   st.textContent='Готово ('+ext.toUpperCase()+', '+(lastBlob.size/1048576).toFixed(1)+' МБ). На iPhone натисни «Зберегти у Фото / поділитися» → «Зберегти відео».'};
- L=null;LA=null;dlb.classList.add('hide');shb.classList.add('hide');recording=true;st.textContent='Записую… '+D+' с, не блокуй екран.';
- start=performance.now();rec.start(100);if(withA)playFragment(D);setTimeout(()=>rec.stop(),D*1000+300)};
+ L=null;LA=null;dlb.classList.add('hide');shb.classList.add('hide');LL=null;recording=true;st.textContent='Записую… '+(Math.round(D*10)/10)+' с, не блокуй екран.';
+ start=performance.now();rec.start(100);if(withA)playFragment(D);if(withV)anVid.play().catch(()=>{anVid.muted=true;anVid.play().catch(()=>{})});setTimeout(()=>rec.stop(),D*1000+300)};
 
 loadSettings();upd();setMode(mode);
 Promise.all(Object.keys(FONTS).map(f=>document.fonts.load(`${FONTS[f]} 100px "${f}"`))).catch(()=>{}).finally(()=>{L=null;LA=null;start=performance.now();requestAnimationFrame(frame)});
